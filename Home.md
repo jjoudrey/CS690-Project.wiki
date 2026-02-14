@@ -42,10 +42,6 @@
   finding the verb conjugation chart she needs. Frustrated by the disorganization, she decides to focus  
   on something else and calls it a night. 
 
-## Project Documentation
-
-  - [UI Prototype](UI-Prototype)
-
 ## Prioritization
 
 ### High Priority (Iteration 1) - 7 Functional Requirements
@@ -90,3 +86,7 @@
 **Value Delivered:** After the final version, Mia gets a complete overview of her upcoming commitments and can generate study guides that show all topics and notes for a specific quiz in one consolidated view.
 
 **Key Problem Solved:** Addresses "Mia gets a notification from her marketing course about an upcoming quiz" - she can now see all her quizzes in one place and get a complete study guide for efficient preparation.
+
+## Project Documentation
+
+  - [UI Prototype](UI-Prototype)
