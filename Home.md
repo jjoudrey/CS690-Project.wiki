@@ -41,3 +41,5 @@
   Back home, Mia tries to review her Spanish notes. She spends 10 minutes flipping through pages before  
   finding the verb conjugation chart she needs. Frustrated by the disorganization, she decides to focus  
   on something else and calls it a night. 
+
+## Project Documentation
