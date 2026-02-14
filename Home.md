@@ -1,4 +1,4 @@
-  # CS690 Final Project - Mia's Learning Management System
+# CS690 Final Project - Mia's Learning Management System
 
 **Student:** Jim Joudrey
 **Course:** CS690 - Software Engineering
@@ -198,21 +198,11 @@ The system is built around a course-centric model with the following key entitie
 
 ---
 
-## Success Criteria
-
-The project will be considered successful if:
-
-1. **After Iteration 1:** Mia can organize all her courses, topics, and notes in one place and create quizzes
-2. **After Iteration 2:** Mia can link quizzes to topics (knowing what to study) and maintain reference lists for different courses
-3. **After Final Version:** Mia can see all upcoming quizzes and generate study guides, making exam preparation efficient
-
-The system should eliminate the frustration of scattered notes, unclear quiz preparation, and lack of organization that currently plagues Mia's learning experience.
-
----
-
 ## Project Links
 
 - **GitHub Repository:** https://github.com/jjoudrey/CS690-Project
 - **Issues Tracker:** https://github.com/jjoudrey/CS690-Project/issues
 - **UI Prototype:** [View Prototype](UI-Prototype)
 - **Interactive Diagram:** [Excalidraw](https://excalidraw.com/#json=y9vTqz7Rz1b7nKeCMkQRg,pw8IQb3Te0TGj-8IzHtDyA)
+
+---
