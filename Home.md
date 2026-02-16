@@ -10,6 +10,7 @@
 
 - [Home](Home)
 - [UI Prototype](UI-Prototype)
+- [Domain Model](UI-Prototype)
 - [GitHub Repository](https://github.com/jjoudrey/CS690-Project)
 - [Issues Tracker](https://github.com/jjoudrey/CS690-Project/issues)
 
