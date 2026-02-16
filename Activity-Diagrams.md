@@ -3,7 +3,7 @@
 ## Use Case Activity Diagrams 
 
 - [Manage Courses](Activity-Diagram-Manage-Courses)
-- [Organize Course Topics](Activity-Diagram-Create-Quiz)
+- [Organize Course Topics](Activity-Diagram-Organize-Course-Topics)
 - [Manage Study Notes](Activity-Diagram-Create-Quiz)
 - [Manage Reference Lists](Activity-Diagram-Create-Quiz)
 - [Track Upcoming Assessments](Activity-Diagram-Create-Quiz)
