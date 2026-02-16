@@ -183,5 +183,6 @@ The prototype demonstrates:
 - **Issues Tracker:** https://github.com/jjoudrey/CS690-Project/issues
 - **UI Prototype:** [View Prototype](UI-Prototype)
 - **Interactive Diagram:** [Excalidraw](https://excalidraw.com/#json=y9vTqz7Rz1b7nKeCMkQRg,pw8IQb3Te0TGj-8IzHtDyA)
+- **Domain Model:** [Domain Model](Mia-Domain-Model)
 
 ---
