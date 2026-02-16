@@ -1,6 +1,6 @@
 ---
 
-## Two Required Activity Diagrams 
+## Use Case Activity Diagrams 
 
 - [Manage Courses](Activity-Diagram-Create-Topic)
 - [Organize Course Topics](Activity-Diagram-Create-Quiz)
