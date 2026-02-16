@@ -177,28 +177,6 @@ The prototype demonstrates:
 
 ---
 
-## Domain Model Summary
-
-The system is built around a course-centric model with the following key entities:
-
-1. **Course** - Primary organizational entity (e.g., "Spanish 101", "C# Programming")
-2. **Topic** - Belongs to a Course (e.g., "Functions", "Verb Conjugation")
-3. **Note** - Belongs to a Topic (study materials, explanations, examples)
-4. **Quiz** - Belongs to a Course, links to Topics (assessments with dates)
-5. **ReferenceList** - Belongs to a Course (named collections like "Vocabulary", "Keywords")
-6. **ReferenceEntry** - Belongs to a ReferenceList (term + definition pairs)
-
-### Key Relationships
-
-- Course → has many Topics
-- Topic → has many Notes
-- Course → has many Quizzes
-- Quiz → links to many Topics (many-to-many)
-- Course → has many ReferenceLists
-- ReferenceList → has many ReferenceEntries
-
----
-
 ## Project Links
 
 - **GitHub Repository:** https://github.com/jjoudrey/CS690-Project
