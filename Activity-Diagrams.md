@@ -2,8 +2,8 @@
 
 ## Activity Diagrams 
 
-- [Create Topic](UI-Prototype)
-- [Create Quiz](Mia-Domain-Model)
+- [Create Topic](Activity-Diagram-Create-Topic)
+- [Create Quiz](Activity-Diagram-Create-Topic)
 
 ---
 
