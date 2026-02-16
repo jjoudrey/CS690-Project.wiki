@@ -6,7 +6,7 @@
 - [Organize Course Topics](Activity-Diagram-Organize-Course-Topics)
 - [Manage Study Notes](Activity-Diagram-Manage-Study-Notes)
 - [Manage Reference Lists](Activity-Diagram-Manage-Reference-List)
-- [Track Upcoming Assessments](Activity-Diagram-Create-Quiz)
+- [Track Upcoming Assessments](Activity-Diagram-Track-Upcoming-Assessments)
 
 ---
 
