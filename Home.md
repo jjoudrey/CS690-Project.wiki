@@ -11,6 +11,7 @@
 - [Home](Home)
 - [UI Prototype](UI-Prototype)
 - [Domain Model](Mia-Domain-Model)
+- [Activity Diagrams](Activity-Diagrams)
 - [GitHub Repository](https://github.com/jjoudrey/CS690-Project)
 - [Issues Tracker](https://github.com/jjoudrey/CS690-Project/issues)
 
@@ -184,5 +185,6 @@ The prototype demonstrates:
 - **UI Prototype:** [View Prototype](UI-Prototype)
 - **Interactive Diagram:** [Excalidraw](https://excalidraw.com/#json=y9vTqz7Rz1b7nKeCMkQRg,pw8IQb3Te0TGj-8IzHtDyA)
 - **Domain Model:** [Domain Model](Mia-Domain-Model)
+- **Activity Diagrams:** [Activity Diagrams](Activity-Diagrams)
 
 ---
