@@ -1,6 +1,6 @@
 ---
 
-## Use Case Activity Diagrams 
+## Use Case Activity Diagrams with UI Mocks 
 
 - [Manage Courses](Activity-Diagram-Manage-Courses)
 - [Organize Course Topics](Activity-Diagram-Organize-Course-Topics)
