@@ -8,13 +8,12 @@
 
 ## Navigation
 
-### Requirements
+### Requirements - Module 8
 - [Home](Home)
 - [UI Prototype](UI-Prototype)
-- [GitHub Repository](https://github.com/jjoudrey/CS690-Project)
 - [Issues Tracker](https://github.com/jjoudrey/CS690-Project/issues)
 
-### Design 
+### Design - Module 10
 - [Domain Model](Mia-Domain-Model)
 - [Activity Diagrams](Activity-Diagrams)
 
