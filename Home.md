@@ -8,12 +8,15 @@
 
 ## Navigation
 
+### Requirements
 - [Home](Home)
 - [UI Prototype](UI-Prototype)
-- [Domain Model](Mia-Domain-Model)
-- [Activity Diagrams](Activity-Diagrams)
 - [GitHub Repository](https://github.com/jjoudrey/CS690-Project)
 - [Issues Tracker](https://github.com/jjoudrey/CS690-Project/issues)
+
+### Design 
+- [Domain Model](Mia-Domain-Model)
+- [Activity Diagrams](Activity-Diagrams)
 
 ---
 
