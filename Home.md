@@ -16,6 +16,7 @@
 ### Design - Module 10
 - [Domain Model](Mia-Domain-Model)
 - [Activity Diagrams with UI Mocks](Activity-Diagrams)
+- [Architecture](System-Architecture)
 
 ---
 
