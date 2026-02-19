@@ -18,6 +18,10 @@
 - [Activity Diagrams with UI Mocks](Activity-Diagrams)
 - [Architecture](System-Architecture)
 
+### Implementation - Module 12
+- [User Guide](User-Guide)
+- [Deployment Guide](Deployment-Guide)
+
 ---
 
 ## Assigned Scenario: A Day in the Life of Mia
