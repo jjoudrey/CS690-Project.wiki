@@ -6,3 +6,5 @@
 ---
 
 ### UI Mock (Happy Path)
+
+<img width="789" height="3388" alt="UI_Mock_Add_Quiz" src="https://github.com/user-attachments/assets/8dd50452-0d46-45c9-9599-9622b96ee735" />
