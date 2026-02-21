@@ -12,13 +12,11 @@ MIA Learning System is a .NET 10 console application. It can be run directly fro
 |-------------|-------|
 | Operating System | Windows, macOS, or Linux (including WSL) |
 | .NET 10 SDK | Required to run from source or to build a release |
-| Git | Optional — only needed to clone the repository |
+
 
 ---
 
-## Option 1: Run from Source
-
-This is the simplest way to get the application running and is the recommended approach during development.
+## Steps
 
 ### Step 1: Install .NET 10 SDK
 
@@ -32,32 +30,12 @@ dotnet --version
 
 You should see a version number beginning with `10.`.
 
-#### Linux / WSL (No Admin Rights)
-
-If you cannot install system-wide, install the SDK to your home directory:
-
-```bash
-mkdir -p ~/.dotnet
-wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
-chmod +x dotnet-install.sh
-./dotnet-install.sh --channel 10.0 --install-dir ~/.dotnet
-export PATH="$HOME/.dotnet:$PATH"
-```
-
-To make the PATH change permanent, add the export line to your `~/.bashrc`.
-
 ### Step 2: Get the Application
 
-**Option A — Clone with Git:**
+Download ZIP:**
 
-```bash
-git clone https://github.com/jjoudrey/CS690-Project.git
-```
-
-**Option B — Download ZIP:**
-
-1. Go to [https://github.com/jjoudrey/CS690-Project](https://github.com/jjoudrey/CS690-Project)
-2. Click **Code → Download ZIP**
+1. Go to [Release v1.0.0](https://github.com/jjoudrey/CS690-Project/releases/tag/v1.0.0)
+2. Under the Assets header click on **Joudrey_CS690_Project_Iter_1.zip** this will download the application
 3. Extract the ZIP to a folder of your choice
 
 ### Step 3: Run
