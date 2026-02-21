@@ -51,61 +51,6 @@ dotnet run
 
 ---
 
-## Option 2: Build a Self-Contained Release
-
-A self-contained release bundles the .NET runtime with the application so the end user does not need the SDK installed.
-
-### Step 1: Publish the Application
-
-From the `src` directory, run the publish command for the target platform:
-
-**Windows (x64):**
-
-```bash
-dotnet publish -c Release -r win-x64 --self-contained true -o ./publish/win-x64
-```
-
-**macOS (x64):**
-
-```bash
-dotnet publish -c Release -r osx-x64 --self-contained true -o ./publish/osx-x64
-```
-
-**Linux (x64):**
-
-```bash
-dotnet publish -c Release -r linux-x64 --self-contained true -o ./publish/linux-x64
-```
-
-The output folder will contain a single executable and all required runtime files.
-
-### Step 2: Package for Distribution
-
-Copy any required data files into the publish folder alongside the executable, then create a ZIP archive:
-
-```bash
-# Example for Linux
-cp courses.txt topics.txt notes.txt quizzes.txt quiz_topics.txt ./publish/linux-x64/ 2>/dev/null || true
-cp -r Notes ./publish/linux-x64/ 2>/dev/null || true
-cd publish
-zip -r MiaLearningSystem-linux-x64.zip linux-x64/
-```
-
-> **Note:** Data files are created automatically on first run if they do not exist. You only need to include them if you want to distribute the application with pre-existing data.
-
-### Step 3: Create a GitHub Release
-
-1. Push all changes to the `main` branch.
-2. In the GitHub repository, go to **Releases → Draft a new release**.
-3. Set a tag version (e.g., `v1.0.0`) following semantic versioning (major.minor.patch).
-4. Enter a release title and description summarizing what is included.
-5. Attach the ZIP archive(s) from Step 2.
-6. Click **Publish release**.
-
-Users can then download the ZIP, extract it, and run the executable directly — no SDK installation required.
-
----
-
 ## Data Files
 
 The application stores all data in plain text files inside the `src/` directory. These files are created automatically on first run — no setup is required.
@@ -124,18 +69,6 @@ To **back up** your data, copy the entire `src/` directory (or the publish folde
 ---
 
 ## Updating the Application
-
-### From Source
-
-If you cloned the repository with Git, pull the latest changes and rerun:
-
-```bash
-git pull
-cd src
-dotnet run
-```
-
-### From a Release Build
 
 Download the latest release ZIP from the [Releases page](https://github.com/jjoudrey/CS690-Project/releases), extract it, and replace the old executable. Your data files in the old folder can be copied into the new folder to preserve existing data.
 
