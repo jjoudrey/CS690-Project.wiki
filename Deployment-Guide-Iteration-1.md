@@ -43,13 +43,9 @@ Download ZIP:**
 Open a terminal, navigate to the folder you extracted the application to and run:
 
 ```
-command line
-
-dotnet MiaLearningSystem.dll
+command line > dotnet MiaLearningSystem.dll
 
 ```
-
-
 
 ## Data Files
 
