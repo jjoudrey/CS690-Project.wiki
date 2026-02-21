@@ -40,16 +40,16 @@ Download ZIP:**
 
 ### Step 3: Run
 
-Open a terminal, navigate to the `src` folder, and run:
+Open a terminal, navigate to the folder you extracted the application to and run:
 
-```bash
-cd CS690-Project/src
-dotnet run
+```
+command line
+
+dotnet MiaLearningSystem.dll
+
 ```
 
-`dotnet run` compiles and starts the application automatically. The main menu will appear in your terminal.
 
----
 
 ## Data Files
 
