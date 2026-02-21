@@ -31,25 +31,6 @@ dotnet --version
 
 You should see a version beginning with `10.`.
 
-### Linux / WSL (No Admin Rights)
-
-Install the SDK to your home directory without needing elevated privileges:
-
-```bash
-mkdir -p ~/.dotnet
-wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
-chmod +x dotnet-install.sh
-./dotnet-install.sh --channel 10.0 --install-dir ~/.dotnet
-```
-
-Activate for the current session:
-
-```bash
-export PATH="$HOME/.dotnet:$PATH"
-```
-
-Make it permanent by adding that line to `~/.bashrc`.
-
 ---
 
 ## Getting the Repository
@@ -70,12 +51,6 @@ CS690-Project/
 │   ├── Domain.cs                 ← Domain model classes (Course, Topic, Note, Quiz, QuizTopic)
 │   ├── DataManager.cs            ← Persistence layer (plain text file read/write)
 │   └── MiaLearningSystem.csproj  ← .NET 10 console project file
-│
-├── phase1-requirements/          ← Phase 1 deliverables
-├── phase2-design/                ← Phase 2 deliverables
-├── DEVELOPMENT.md                ← This file
-├── Deployment-Guide.md           ← Deployment and release instructions
-└── PROJECT_CHECKPOINT.md         ← Project status tracker
 ```
 
 ---
@@ -143,23 +118,6 @@ Note files are stored individually under `src/Notes/{noteId}.txt` — one line o
 | Read-only screens | End with `Press Enter to return...` |
 | Box width | 47 characters — `BoxLine()` handles padding and truncation |
 | Navigation depth | Maximum 3 levels: Main Menu → Submenu → Action (satisfies NFR-1) |
-
----
-
-## Git Workflow
-
-Development follows a feature-branch workflow:
-
-1. **Create an issue** in GitHub Issues for each feature or bug, with an appropriate label (`enhancement`, `bug`, etc.) and priority.
-2. **Create a feature branch** from `main`:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. **Commit changes** to the feature branch with clear, descriptive commit messages.
-4. **Open a pull request** to merge back into `main`. Use the PR description to summarize what changed and reference the issue number (e.g., `Closes #5`).
-5. **Merge** the pull request after review. The `main` branch always contains working code.
-
-Branch naming convention: `feature/short-description` or `fix/short-description`.
 
 ---
 
