@@ -12,7 +12,7 @@ MIA Learning System is a .NET 10 console application. It can be run directly fro
 |-------------|-------|
 | Operating System | Windows, macOS, or Linux (including WSL) |
 | .NET 10 SDK | Required to run from source or to build a release |
-
+| Terminal | Must support ANSI color codes and UTF-8 output. Windows Terminal, macOS Terminal, and standard Linux terminals all qualify. The legacy Windows Command Prompt (cmd.exe) is not recommended. |
 
 ---
 
@@ -32,20 +32,21 @@ You should see a version number beginning with `10.`.
 
 ### Step 2: Get the Application
 
-Download ZIP:**
+**Download ZIP:**
 
 1. Go to [Release v1.0.0](https://github.com/jjoudrey/CS690-Project/releases/tag/v1.0.0)
-2. Under the Assets header click on **Joudrey_CS690_Project_Iter_1.zip** this will download the application
+2. Under the Assets header click on **Joudrey_CS690_Project_Iter_1.zip** — this will download the application
 3. Extract the ZIP to a folder of your choice
 
 ### Step 3: Run
 
 Open a terminal, navigate to the folder you extracted the application to and run:
 
+```bash
+dotnet MiaLearningSystem.dll
 ```
-command line> dotnet MiaLearningSystem.dll
 
-```
+---
 
 ## Data Files
 
@@ -60,7 +61,7 @@ The application stores all data in plain text files inside the `src/` directory.
 | `quizzes.txt` | Quiz records |
 | `quiz_topics.txt` | Quiz–topic scope associations |
 
-To **back up** your data, copy the entire `src/` directory (or the publish folder if running a release build).
+To back up your data, copy the entire `src/` directory (or the publish folder if running a release build).
 
 ---
 
@@ -80,6 +81,4 @@ Releases follow [Semantic Versioning](https://semver.org/):
 | Minor (x.1.x) | New features, backwards compatible |
 | Patch (x.x.1) | Bug fixes |
 
-The current iteration is **Iteration 1**, corresponding to release `v1.0.0` when published.
-
-
+The current iteration is **Iteration 1**, corresponding to release `v1.0.0`.
