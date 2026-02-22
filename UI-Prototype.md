@@ -1,7 +1,7 @@
 
 ## UI Prototype
 
-<img width="2310" height="1017" alt="Project_Diagram" src="https://github.com/user-attachments/assets/8fd4bda8-ded1-4896-84ec-3aa7a915c7fa" />
+<img width="2600" height="1017" alt="Project_Diagram" src="https://github.com/user-attachments/assets/8fd4bda8-ded1-4896-84ec-3aa7a915c7fa" />
 
 ### Interactive Diagram
 **Excalidraw Link:** https://excalidraw.com/#json=y9vTqz7Rz1b7nKeCMkQRg,pw8IQb3Te0TGj-8IzHtDyA
