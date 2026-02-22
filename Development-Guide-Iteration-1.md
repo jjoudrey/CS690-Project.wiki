@@ -46,11 +46,12 @@ cd CS690-Project
 
 ```
 CS690-Project/
-├── src/
-│   ├── Program.cs                ← Entry point; all menus and screen logic
-│   ├── Domain.cs                 ← Domain model classes (Course, Topic, Note, Quiz, QuizTopic)
-│   ├── DataManager.cs            ← Persistence layer (plain text file read/write)
-│   └── MiaLearningSystem.csproj  ← .NET 10 console project file
+└── src/
+    ├── Program.cs                ← Entry point; all menus and screen logic
+    ├── Domain.cs                 ← Domain model classes (Course, Topic, Note, Quiz, QuizTopic)
+    ├── DataManager.cs            ← Persistence layer (plain text file read/write)
+    └── MiaLearningSystem.csproj  ← .NET 10 console project file
+
 ```
 
 ---
