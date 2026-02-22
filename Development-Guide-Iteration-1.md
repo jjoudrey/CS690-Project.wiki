@@ -46,12 +46,11 @@ cd CS690-Project
 
 ```
 CS690-Project/
-└── src/
-    ├── Program.cs                ← Entry point; all menus and screen logic
-    ├── Domain.cs                 ← Domain model classes (Course, Topic, Note, Quiz, QuizTopic)
-    ├── DataManager.cs            ← Persistence layer (plain text file read/write)
-    └── MiaLearningSystem.csproj  ← .NET 10 console project file
-
+├── src/
+│   ├── Program.cs                ← Entry point; all menus and screen logic
+│   ├── Domain.cs                 ← Domain model classes (Course, Topic, Note, Quiz, QuizTopic)
+│   ├── DataManager.cs            ← Persistence layer (plain text file read/write)
+│   └── MiaLearningSystem.csproj  ← .NET 10 console project file (references Spectre.Console)
 ```
 
 ---
@@ -108,17 +107,38 @@ The project follows a **flat, no-layer** structure — no folders, no dependency
 
 Note files are stored individually under `src/Notes/{noteId}.txt` — one line of ASCII text per entry. The notes index (`notes.txt`) maps IDs to file names and display names.
 
-### UI Conventions
+---
 
-| Convention | Detail |
-|------------|--------|
-| Box characters | `╔ ╠ ║ ╚ ═` — all screens use the same box frame |
-| Screen clear | `Console.Clear()` on every screen transition |
-| Cancel / return | Blank Enter at any input prompt cancels or returns to the previous screen |
-| Selection lists | Numbered options; `0` or blank returns to the previous screen |
-| Read-only screens | End with `Press Enter to return...` |
-| Box width | 47 characters — `BoxLine()` handles padding and truncation |
-| Navigation depth | Maximum 3 levels: Main Menu → Submenu → Action (satisfies NFR-1) |
+## UI Implementation — Spectre.Console
+
+### Implementation Note
+
+The original design specified a custom box-drawing UI using `Console.WriteLine` with box characters (`╔ ╠ ║ ╚ ═`). During implementation, the decision was made to adopt **[Spectre.Console](https://spectreconsole.net/) v0.49.1** for all menu and input rendering instead. This brings the implementation closer to the pattern used in the CS690 Bus Shuttle reference project and results in significantly less boilerplate code while providing a more polished interactive experience (arrow-key navigation, multi-select pickers, inline validation).
+
+This is an implementation detail only — the functional requirements, screen structure, and navigation depth (≤ 3 levels) are unchanged from the design.
+
+### Key Spectre.Console Patterns
+
+| Pattern | Usage |
+|---------|-------|
+| `SelectionPrompt<string>` | All submenus and single-item selection lists — arrow keys + Enter |
+| `MultiSelectionPrompt<T>` | Quiz topic scope selection — Space to toggle, Enter to confirm |
+| `TextPrompt<string>.AllowEmpty()` | All text input fields — blank input cancels the current flow |
+| `TextPrompt<string>.Validate(...)` | Date input with `yyyy-MM-dd` format enforcement |
+| `AnsiConsole.Write(new Rule(...))` | Screen headings |
+| `AnsiConsole.MarkupLine(...)` | All output; user data always wrapped in `Markup.Escape()` |
+| `AnsiConsole.Clear()` | Called at the start of every screen transition |
+
+### Cross-Platform Encoding
+
+The application sets both `Console.OutputEncoding` and `Console.InputEncoding` to UTF-8 at startup. This ensures arrow characters (`←`) and check marks (`✓`) render correctly on all platforms, including Windows PowerShell and cmd-based terminals.
+
+```csharp
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+Console.InputEncoding  = System.Text.Encoding.UTF8;
+```
+
+Date parsing uses `CultureInfo.InvariantCulture` throughout to prevent locale-dependent failures.
 
 ---
 
@@ -136,11 +156,14 @@ Follow this sequence when implementing a new domain entity:
 2. **`DataManager.cs`** — Add:
    - `Load*()` — reads the text file into a `List<Entity>` (called from the constructor)
    - `Add*()` — appends to the list and calls `Synchronize*()`
+   - `Update*()` — replaces the object in the list with a new instance (same Guid, updated fields), then calls `Synchronize*()`
+   - `Remove*()` — removes from the list and calls `Synchronize*()`. Cascade any child records before removing the parent.
    - `Synchronize*()` — deletes the file and rewrites all entries
 
 3. **`Program.cs`** — Add:
-   - A submenu function following the existing box-drawing pattern
-   - Action screens (Create, View, Edit, Delete) as needed
+   - A submenu function using `SelectionPrompt<string>` with a `while (true)` loop
+   - Action screens (Create, View, Edit, Delete) as static functions
+   - Use `PromptCourse()` / `PromptTopic()` helpers for navigation to a specific entity; add a similar helper for new entity types if selection is reused across multiple screens
 
 ---
 
@@ -152,6 +175,7 @@ Follow this sequence when implementing a new domain entity:
 | Abbreviations | None — use full words in all identifiers |
 | IDs | `Guid.NewGuid()` for all new entity IDs |
 | Validation | Only at the UI boundary (user input); trust internal data and framework guarantees |
+| Markup safety | All user-supplied strings passed to `AnsiConsole.MarkupLine` must be wrapped in `Markup.Escape()` |
 | Comments | Only where the logic is not self-evident |
 
 ---
@@ -170,3 +194,4 @@ End-user and operational documentation is maintained in the [GitHub Wiki](https:
 
 - GitHub Repository: [https://github.com/jjoudrey/CS690-Project](https://github.com/jjoudrey/CS690-Project)
 - Reference project: [CS690 Bus Shuttle Project](https://github.com/hergin/CS690-BusShuttleProject)
+- Spectre.Console documentation: [https://spectreconsole.net/](https://spectreconsole.net/)
