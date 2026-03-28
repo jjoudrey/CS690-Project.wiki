@@ -47,12 +47,21 @@ cd CS690-Project
 ```
 CS690-Project/
 ├── src/
-│   ├── Program.cs                ← Entry point; all menus and screen logic
+│   ├── Program.cs                ← Entry point; main menu loop only (~30 lines)
+│   ├── CourseModule.cs           ← Course CRUD screens and menus
+│   ├── TopicModule.cs            ← Topic CRUD screens and menus
+│   ├── NoteModule.cs             ← Note CRUD screens and live editor
+│   ├── ReferenceListModule.cs    ← Reference list and entry CRUD screens
+│   ├── AssessmentModule.cs       ← Quiz CRUD screens and menus
+│   ├── UiHelpers.cs              ← Shared UI helpers (PromptCourse, PromptTopic, Pause, etc.)
 │   ├── Domain.cs                 ← Domain model classes (Course, Topic, Note, Quiz, QuizTopic, ReferenceList, ReferenceEntry)
-│   ├── DataManager.cs            ← Persistence layer (plain text file read/write)
+│   ├── DataManager.cs            ← Persistence layer (plain text file read/write under Data/)
 │   └── MiaLearningSystem.csproj  ← .NET 10 console project file (references Spectre.Console)
 └── src.Tests/
-    ├── DataManagerTests.cs       ← xUnit tests for DataManager
+    ├── CourseTests.cs            ← xUnit tests for Course operations
+    ├── TopicTests.cs             ← xUnit tests for Topic operations
+    ├── ReferenceListTests.cs     ← xUnit tests for ReferenceList and ReferenceEntry operations
+    ├── TestConfig.cs             ← Disables parallel test execution
     └── MiaLearningSystem.Tests.csproj
 ```
 
@@ -101,7 +110,9 @@ The project follows a **flat, no-layer** structure — no folders, no dependency
 |------|---------------|
 | `Domain.cs` | Data classes only — no logic, no persistence |
 | `DataManager.cs` | All file I/O; loads data on startup, rewrites files on every change |
-| `Program.cs` | All UI logic — menus, screen rendering, user input handling |
+| `Program.cs` | Entry point and main menu loop only |
+| `*Module.cs` | UI logic for each feature area — menus, screens, user input |
+| `UiHelpers.cs` | Shared selection prompts and display helpers used across modules |
 
 ### Key Design Rules
 
@@ -115,17 +126,19 @@ The project follows a **flat, no-layer** structure — no folders, no dependency
 
 ### Data File Formats
 
+All data files are stored under the `Data/` subdirectory, created automatically on first run.
+
 | File | Format | Split Limit |
 |------|--------|-------------|
-| `courses.txt` | `guid:name:subjectArea` | `Split(':', 3)` |
-| `topics.txt` | `guid:courseId:name` | `Split(':', 3)` |
-| `notes.txt` | `noteId:topicId:fileName:noteName` | `Split(':', 4)` |
-| `quizzes.txt` | `guid:courseId:dueDate:isCompleted:name` | `Split(':', 5)` |
-| `quiz_topics.txt` | `guid:quizId:topicId` | `Split(':', 3)` |
-| `reference_lists.txt` | `guid:courseId:name` | `Split(':', 3)` |
-| `reference_entries.txt` | `entryId:referenceListId:term:definition` | `Split(':', 4)` |
+| `Data/courses.txt` | `guid:name:subjectArea` | `Split(':', 3)` |
+| `Data/topics.txt` | `guid:courseId:name` | `Split(':', 3)` |
+| `Data/notes.txt` | `noteId:topicId:fileName:noteName` | `Split(':', 4)` |
+| `Data/quizzes.txt` | `guid:courseId:dueDate:isCompleted:name` | `Split(':', 5)` |
+| `Data/quiz_topics.txt` | `guid:quizId:topicId` | `Split(':', 3)` |
+| `Data/reference_lists.txt` | `guid:courseId:name` | `Split(':', 3)` |
+| `Data/reference_entries.txt` | `entryId:referenceListId:term:definition` | `Split(':', 4)` |
 
-Note files are stored individually under `Notes/{noteId}.txt` — one line of ASCII text per entry. The notes index (`notes.txt`) maps IDs to file names and display names.
+Note files are stored individually under `Data/Notes/{noteId}.txt` — one line of ASCII text per entry. The notes index (`Data/notes.txt`) maps IDs to file names and display names.
 
 ---
 
@@ -167,10 +180,10 @@ Date parsing uses `CultureInfo.InvariantCulture` throughout to prevent locale-de
 
 The Reference Lists feature uses a tiered navigation model that differs slightly from the flat CRUD pattern used for Courses, Topics, and Quizzes.
 
-- The **primary menu** (`ManageReferenceLists`) handles list-level CRUD: Create, View, Edit, Delete.
-- The **entry management screen** (`ManageReferenceListEntries`) is scoped to a single list. Once inside, all entry operations (Add, View, Edit, Delete) operate on that list without re-prompting for list selection.
+- The **primary menu** (`ReferenceListModule.ManageReferenceLists`) handles list-level CRUD: Create, View, Edit, Delete.
+- The **entry management screen** (`ReferenceListModule.ManageReferenceListEntries`) is scoped to a single list. Once inside, all entry operations (Add, View, Edit, Delete) operate on that list without re-prompting for list selection.
 - **Creating a new list automatically enters the entry management screen** for that list, so the user can immediately start adding entries.
-- Deleting a list cascades: all `ReferenceEntry` records with a matching `ReferenceListId` are removed from memory and from `reference_entries.txt` before the list itself is removed.
+- Deleting a list cascades: all `ReferenceEntry` records with a matching `ReferenceListId` are removed from memory and from `Data/reference_entries.txt` before the list itself is removed.
 
 ---
 
@@ -192,12 +205,17 @@ Follow this sequence when implementing a new domain entity:
    - `Remove*()` — removes from the list and calls `Synchronize*()`. Cascade any child records before removing the parent.
    - `Synchronize*()` — deletes the file and rewrites all entries
 
-3. **`Program.cs`** — Add:
-   - A submenu function using `SelectionPrompt<string>` with a `while (true)` loop
-   - Action screens (Create, View, Edit, Delete) as static functions
-   - Use `PromptCourse()` / `PromptTopic()` / `PromptReferenceList()` helpers for navigation; add a similar helper for new entity types if selection is reused across multiple screens
+3. **New `*Module.cs` file** — Create a new static class (e.g., `WidgetModule.cs`) with:
+   - A top-level `Manage*` function using `SelectionPrompt<string>` with a `while (true)` loop
+   - Action screens (Create, View, Edit, Delete) as public static functions
+   - Use `PromptCourse()` / `PromptTopic()` / `PromptReferenceList()` from `UiHelpers` for navigation; add a new helper to `UiHelpers.cs` if selection of the new entity is reused across multiple screens
+   - Add `using static MiaLearningSystem.UiHelpers;` at the top of the file
+   - Wire the top-level function into the main menu switch in `Program.cs`
 
-4. **`src.Tests/DataManagerTests.cs`** — Add xUnit `[Fact]` tests covering at minimum: Add, Remove, and Update for the new entity. If the entity has cascade delete behavior, add a test that verifies the cascade.
+4. **New `src.Tests/*Tests.cs` file** — Create a matching test class (e.g., `WidgetTests.cs`) with:
+   - A constructor that deletes the `Data/` directory: `if (Directory.Exists("Data")) Directory.Delete("Data", recursive: true);`
+   - xUnit `[Fact]` tests covering at minimum: Add, Remove, and Update for the new entity
+   - A cascade delete test if the entity has child records
 
 ---
 
@@ -214,15 +232,19 @@ Follow this sequence when implementing a new domain entity:
 
 ### Structure
 
-Tests live in `src.Tests/DataManagerTests.cs`. The test class constructor deletes all data files before each test, ensuring a clean in-memory state for every `DataManager` instance created during a test.
+Tests are split across three files, each mirroring the module they test. Each test class constructor deletes the entire `Data/` directory before each test, ensuring a clean state for every `DataManager` instance.
 
 ```csharp
-public DataManagerTests()
+public CourseTests()
 {
-    File.Delete("courses.txt");
-    File.Delete("topics.txt");
-    // ... all data files
+    if (Directory.Exists("Data")) Directory.Delete("Data", recursive: true);
 }
+```
+
+Parallel execution is disabled via `TestConfig.cs` to prevent file conflicts between test classes:
+
+```csharp
+[assembly: Xunit.CollectionBehavior(DisableTestParallelization = true)]
 ```
 
 ### Naming Convention
