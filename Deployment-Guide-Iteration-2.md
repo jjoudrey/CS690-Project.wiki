@@ -34,7 +34,7 @@ You should see a version number beginning with `10.`.
 
 **Download ZIP:**
 
-1. Go to [Release v2.0.0](https://github.com/jjoudrey/CS690-Project/releases/tag/v2.0.0)
+1. Go to [Release v2.0.0](https://github.com/jjoudrey/CS690-Project/releases/tag/v2.0.1)
 2. Under the Assets header click on **Joudrey_CS690_Project_Iter_2.zip** — this will download the application
 3. Extract the ZIP to a folder of your choice
 
@@ -85,4 +85,4 @@ Releases follow [Semantic Versioning](https://semver.org/):
 | Minor (x.1.x) | New features, backwards compatible |
 | Patch (x.x.1) | Bug fixes |
 
-The current iteration is **Iteration 2**, corresponding to release `v2.0.0`.
+The current iteration is **Iteration 2**, corresponding to release `v2.0.1`.
