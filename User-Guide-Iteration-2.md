@@ -165,6 +165,17 @@ Create, view, edit, and delete quizzes with due dates and topic scope.
    - Press **Space** to toggle a topic on or off
    - Press **Enter** to confirm your selection (no topics selected is allowed)
 
+### Topic Scope
+
+Topic scope links one or more topics to a quiz so you know exactly what material the quiz covers.
+
+- During **Create Quiz**, step 4 presents a multi-select list of topics for the chosen course
+- Press **Space** to toggle a topic on or off; press **Enter** to confirm (selecting no topics is allowed)
+- Scope is shown on the **Quiz Detail** screen under the "Scope" field
+- To change scope after creation, use **Edit Quiz → Edit Topic Scope** — current selections are pre-filled
+
+---
+
 ### View Quizzes
 - Quizzes are listed sorted by due date (soonest first)
 - Each entry shows completion status (`[ ]` Pending or `[✓]` Completed) and due date
@@ -190,6 +201,6 @@ Select a quiz, then choose what to change:
 
 - **Arrow keys navigate menus** — use Up/Down to highlight an option, Enter to select
 - **Blank input always cancels** — at any text prompt, pressing Enter with no input returns you to the previous screen
-- **Note files are plain text** — you can open and read them directly in any text editor; they are stored in `Notes/`
+- **Note files are plain text** — you can open and read them directly in any text editor; they are stored in `Data/Notes/`
 - **Data is saved automatically** — every change is written to the data files immediately; there is no separate save step
 - **Deleting a reference list removes all its entries** — there is no undo; use the confirmation prompt carefully
