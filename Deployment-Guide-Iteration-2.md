@@ -50,20 +50,20 @@ dotnet MiaLearningSystem.dll
 
 ## Data Files
 
-The application stores all data in plain text files in the application directory. These files are created automatically on first run — no setup is required.
+The application stores all data in plain text files under a `Data/` subdirectory in the application directory. This directory and all files are created automatically on first run — no setup is required.
 
 | File | Contents |
 |------|----------|
-| `courses.txt` | Course records |
-| `topics.txt` | Topic records |
-| `notes.txt` | Notes index |
-| `Notes/` folder | Individual note content files |
-| `quizzes.txt` | Quiz records |
-| `quiz_topics.txt` | Quiz–topic scope associations |
-| `reference_lists.txt` | Reference list records |
-| `reference_entries.txt` | Reference entry records (term + definition pairs) |
+| `Data/courses.txt` | Course records |
+| `Data/topics.txt` | Topic records |
+| `Data/notes.txt` | Notes index |
+| `Data/Notes/` folder | Individual note content files |
+| `Data/quizzes.txt` | Quiz records |
+| `Data/quiz_topics.txt` | Quiz–topic scope associations |
+| `Data/reference_lists.txt` | Reference list records |
+| `Data/reference_entries.txt` | Reference entry records (term + definition pairs) |
 
-To back up your data, copy the entire application directory (or the publish folder if running a release build).
+To back up your data, copy the `Data/` folder from the application directory.
 
 ---
 
