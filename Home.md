@@ -28,6 +28,11 @@
 - [Development Guide](Development-Guide-Iteration-2)
 - [Deployment Guide](Deployment-Guide-Iteration-2)
 
+### Implementation - Module 15 - Iteration #3 (Branch IT#3)
+- [User Guide](User-Guide-Iteration-3)
+- [Development Guide](Development-Guide-Iteration-3)
+- [Deployment Guide](Deployment-Guide-Iteration-3)
+
 ---
 
 ## Assigned Scenario: A Day in the Life of Mia
